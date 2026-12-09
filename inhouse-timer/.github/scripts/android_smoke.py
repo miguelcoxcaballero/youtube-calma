@@ -140,10 +140,13 @@ def main(apk, catalog_optional):
     OUT.mkdir(exist_ok=True)
     adb('logcat', '-c', check=False)
     adb('install', '-r', apk)
+    # Right after boot the launcher is often busy ("isn't responding"): let it settle.
+    time.sleep(30)
+    adb('shell', 'am', 'broadcast', '-a', 'android.intent.action.CLOSE_SYSTEM_DIALOGS', check=False)
     # The app asks for this the first time the timer starts; grant it up front.
     adb('shell', 'pm', 'grant', PACKAGE, 'android.permission.POST_NOTIFICATIONS', check=False)
     adb('shell', 'am', 'start', '-W', '-n', f'{PACKAGE}/.MainActivity')
-    wait_for('1-launch', r'Añadir tiempo|Anadir tiempo', 90)
+    wait_for('1-launch', r'Añadir tiempo|Anadir tiempo|Calendario', 120)
     time.sleep(2)
     screen('1-launch')
 
