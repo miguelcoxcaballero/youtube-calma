@@ -48,6 +48,18 @@ def tap_if_present(dump, label):
         return False
 
 
+def ocr(name, *extra):
+    """OCR of the screenshot and of its negative (white text on the notification)."""
+    png = OUT / f'{name}.png'
+    neg = OUT / f'{name}-neg.png'
+    subprocess.run(['convert', str(png), '-colorspace', 'Gray', '-negate', str(neg)], check=False)
+    out = ''
+    for image in (png, neg):
+        if image.exists():
+            out += subprocess.run(['tesseract', str(image), '-', *extra], capture_output=True, text=True).stdout + '\n'
+    return out
+
+
 def capture(name):
     adb('shell', 'screencap', '-p', f'/sdcard/{name}.png')
     adb('pull', f'/sdcard/{name}.png', str(OUT / f'{name}.png'))
@@ -60,15 +72,13 @@ def capture(name):
             except ElementTree.ParseError:
                 continue
             text = ' '.join(node.get('text', '') + ' ' + node.get('content-desc', '') for node in root.iter('node'))
-            ocr = subprocess.run(['tesseract', str(OUT / f'{name}.png'), '-'], capture_output=True, text=True)
-            text += ' ' + ' '.join(ocr.stdout.split())
+            text += ' ' + ' '.join(ocr(name).split())
             (OUT / f'{name}.txt').write_text(text, encoding='utf-8')
             return text
         time.sleep(3)
     # A live chronometer can keep the notification shade from ever being idle,
     # so uiautomator gives up there: fall back to OCR of the screenshot alone.
-    ocr = subprocess.run(['tesseract', str(OUT / f'{name}.png'), '-'], capture_output=True, text=True)
-    text = ' '.join(ocr.stdout.split())
+    text = ' '.join(ocr(name).split())
     (OUT / f'{name}.txt').write_text(text, encoding='utf-8')
     return text
 
@@ -99,7 +109,7 @@ def tap(dump, label):
 def tap_text_on_screen(name, word):
     """Tap a word found by OCR in the screenshot (the notification shade is not
     always in the UI dump)."""
-    out = subprocess.run(['tesseract', str(OUT / f'{name}.png'), '-', 'tsv'], capture_output=True, text=True).stdout
+    out = ocr(name, 'tsv')
     for row in out.splitlines()[1:]:
         cols = row.split('\t')
         if len(cols) == 12 and cols[11].strip() == word:
