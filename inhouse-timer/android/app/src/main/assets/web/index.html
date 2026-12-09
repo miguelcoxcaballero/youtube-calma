@@ -381,6 +381,7 @@ const ICON = {
    state = { v:3, entries:[{id,kind,label,sec,at,manual}], run:{kind,label,started}|null, screenOff }
    at = when the entry ended. A run that crosses midnight is split so each day keeps its own part
    (the Android side applies the same rule in TimerState.normalize). */
+const MIN_SEC = 60;
 const Core = {
   KEY: 'inhouse-timer-v3', S: null, subs: [], anim: null, lastSign: 0, _t: null, _days: null,
   blank() { return { v: 3, entries: [], run: null, screenOff: true }; },
@@ -427,10 +428,11 @@ const Core = {
   /* Replace everything with a state from the app (widget, notification or another screen). */
   receive(state) { if (!this.valid(state)) return; const from = this.disp(); this.S = state; this.normalize(); this.recalc(); this.anim = { from, t0: performance.now(), d: 900 }; this.lastSign = Math.sign(Math.round(this.live())); this.emit('change'); },
   normalize() {
+    this.S.entries = this.S.entries.filter(e => e.manual || e.sec >= MIN_SEC);
     const r = this.S.run, now = NOW(); if (!r) return;
     while (dayStart(r.started) < dayStart(now)) {
       const mid = nextMidnight(r.started), sec = Math.round((mid - r.started) / 1000);
-      if (sec >= 1) this.S.entries.push({ id: uid(), kind: r.kind, label: r.label || '', sec, at: mid - 1, manual: false });
+      if (sec >= MIN_SEC) this.S.entries.push({ id: uid(), kind: r.kind, label: r.label || '', sec, at: mid - 1, manual: false });
       r.started = mid;
     }
   },
@@ -465,11 +467,12 @@ const Core = {
     if (r) { this.stop(true); if (r.kind === kind) return null; }
     this.S.run = { kind, label: null, started: NOW() }; this.save(); return null;
   },
+  /* Runs shorter than a minute are not kept in the day's log (TimerState.MIN_SEC too). */
   stop(quiet) {
     const r = this.S.run; if (!r) return null;
     this.normalize(); const sec = Math.round(this.el()); this.S.run = null;
     let entry = null;
-    if (sec >= 1) { entry = { id: uid(), kind: r.kind, label: r.label || '', sec, at: NOW(), manual: false }; this.S.entries.push(entry); }
+    if (sec >= MIN_SEC) { entry = { id: uid(), kind: r.kind, label: r.label || '', sec, at: NOW(), manual: false }; this.S.entries.push(entry); }
     if (!quiet) this.save(); return entry;
   },
   setLabel(l) { if (this.S.run) { this.S.run.label = this.S.run.label === l ? null : l; this.save(); } },
@@ -597,7 +600,7 @@ function savedMsg(e) { if (e) toast(`${e.label || KIND[e.kind]}: ${e.kind === 's
 function go(pos) {
   const r = Core.S.run, cur = r ? r.kind : 'stop';
   if (pos === cur) return placeThumb(pos);
-  if (r) { const e = Core.stop(pos !== 'stop'); if (pos === 'stop') savedMsg(e); }
+  if (r) { const e = Core.stop(pos !== 'stop'); if (pos === 'stop') e ? savedMsg(e) : toast('Menos de 1 minuto: no se guarda'); }
   if (pos !== 'stop') { Core.S.run = { kind: pos, label: null, started: NOW() }; Core.save(); }
   placeThumb(pos); buzz(10);
 }

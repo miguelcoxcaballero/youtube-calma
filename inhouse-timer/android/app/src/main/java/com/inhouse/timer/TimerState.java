@@ -129,14 +129,17 @@ final class TimerState {
         return c.getTimeInMillis();
     }
 
+    /** Runs shorter than a minute are not kept in the day's log (same rule as the page). */
+    static final long MIN_SEC = 60;
+
     /** Splits a run that started on an earlier day. Returns true if anything changed. */
     boolean normalize(long now) {
-        if (run == null) return false;
-        boolean changed = false;
+        boolean changed = entries.removeIf(e -> !e.manual && e.sec < MIN_SEC);
+        if (run == null) return changed;
         while (dayStart(run.started) < dayStart(now)) {
             long mid = nextMidnight(run.started);
             long sec = Math.round((mid - run.started) / 1000.0);
-            if (sec >= 1) entries.add(entry(run.kind, run.label, sec, mid - 1, false));
+            if (sec >= MIN_SEC) entries.add(entry(run.kind, run.label, sec, mid - 1, false));
             run.started = mid;
             changed = true;
         }
@@ -191,7 +194,7 @@ final class TimerState {
         long sec = elapsed(now);
         Run r = run;
         run = null;
-        if (sec < 1) return null;
+        if (sec < MIN_SEC) return null;
         Entry e = entry(r.kind, r.label, sec, now, false);
         entries.add(e);
         return e;
