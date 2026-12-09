@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Inhouse Timer</string>
+    <string name="state_even">En equilibrio</string>
+    <string name="state_debt">Por estudiar</string>
+    <string name="state_credit">De margen</string>
+    <string name="run_paused">En pausa</string>
+    <string name="run_study">Estudiando</string>
+    <string name="run_out">Fuera</string>
+    <string name="btn_out">Fuera</string>
+    <string name="btn_pause">Pausa</string>
+    <string name="btn_study">Estudiar</string>
+    <string name="totals">Fuera %1$s · Estudio %2$s</string>
+    <string name="today">Hoy</string>
+    <string name="even_title">Hoy vas al 50/50</string>
+    <string name="even_text">Has estudiado lo mismo que lo demás. Lo que estudies ahora es margen.</string>
+    <string name="channel_run">Crono en marcha</string>
+    <string name="channel_run_desc">Sigue el crono con la pantalla apagada.</string>
+    <string name="channel_alert">Equilibrio</string>
+    <string name="channel_alert_desc">Te avisa cuando llegas al 50/50.</string>
+    <string name="widget_desc">El saldo de hoy, en directo, con el interruptor.</string>
+</resources>

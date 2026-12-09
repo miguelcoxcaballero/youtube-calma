@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status bar: the stopwatch silhouette. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="48" android:viewportHeight="48">
+    <group android:translateY="-3">
+        <path android:fillColor="#FFFFFF" android:pathData="M22,2.5h4a2,2 0,0 1,2 2v1a2,2 0,0 1,-2 2h-0.4v3.7h-3.2v-3.7H22a2,2 0,0 1,-2 -2v-1a2,2 0,0 1,2 -2z"/>
+        <group android:rotation="45" android:pivotX="38.2" android:pivotY="10.8">
+            <path android:fillColor="#FFFFFF" android:pathData="M36.8,8.6h2.8a1.6,1.6 0,0 1,1.6 1.6v1.2a1.6,1.6 0,0 1,-1.6 1.6h-2.8a1.6,1.6 0,0 1,-1.6 -1.6v-1.2a1.6,1.6 0,0 1,1.6 -1.6z"/>
+        </group>
+        <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M24,10a17.5,17.5 0,1 1,0 35a17.5,17.5 0,1 1,0 -35z M14.33,30.73L24,21.06L33.67,30.73L31.13,33.27L24,26.14L16.87,33.27z"/>
+    </group>
+</vector>

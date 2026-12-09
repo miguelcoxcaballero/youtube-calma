@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ongoing notification body (colorized with the balance colour by TimerService). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingTop="2dp" android:paddingBottom="4dp">
+    <TextView android:id="@+id/n_state" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="@color/white_soft" android:textSize="13sp" android:fontFamily="sans-serif-medium"
+        android:singleLine="true" android:ellipsize="end"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="bottom">
+        <Chronometer android:id="@+id/n_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#FFFFFF" android:textSize="34sp" android:fontFamily="sans-serif-medium"
+            android:fontFeatureSettings="tnum" android:letterSpacing="-0.02" android:includeFontPadding="false"/>
+        <TextView android:id="@+id/n_cap" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="10dp" android:layout_marginBottom="4dp"
+            android:textColor="#FFFFFF" android:textSize="14sp" android:fontFamily="sans-serif-medium"
+            android:singleLine="true"/>
+    </LinearLayout>
+    <TextView android:id="@+id/n_tot" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="2dp" android:textColor="@color/white_mute" android:textSize="12.5sp"
+        android:fontFeatureSettings="tnum" android:singleLine="true"/>
+</LinearLayout>

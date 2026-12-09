@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2×1: the time, what it means and one button (start studying, or pause). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/widget_shape" android:tint="#1E1E22" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/w_glow" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+    <LinearLayout android:baselineAligned="false" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="8dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <Chronometer android:id="@+id/w_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#FFFFFF" android:textSize="22sp" android:fontFamily="sans-serif-medium"
+            android:fontFeatureSettings="tnum" android:letterSpacing="-0.03" android:includeFontPadding="false"
+            android:singleLine="true"/>
+        <TextView android:id="@+id/w_cap" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" android:textColor="@color/white_soft" android:textSize="11.5sp"
+            android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end"/>
+        </LinearLayout>
+        <FrameLayout android:id="@+id/w_toggle" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/w_btn">
+            <ImageView android:id="@+id/w_toggle_icon" android:layout_width="20dp" android:layout_height="20dp"
+                android:layout_gravity="center" android:src="@drawable/ic_study" android:importantForAccessibility="no"/>
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

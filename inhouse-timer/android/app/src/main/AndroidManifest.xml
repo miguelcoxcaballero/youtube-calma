@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Inhouse services updater: hand verified APKs to Android's installer. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- The running timer stays visible with the screen off (TimerService). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Put the notification back after a restart while the timer runs. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- No Android backup: the days live on this phone (and later in Drive). -->
+    <application android:allowBackup="false" android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name" android:supportsRtl="true" android:theme="@style/Theme.Timer.Starting">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Inhouse services updater (UPDATER.md). The popup and the update settings;
+             MainActivity runs the hidden checker through NativeUpdates. -->
+        <activity android:name="com.inhouse.services.updater.UpdateActivity" android:exported="false" android:theme="@style/Theme.Timer.Update" />
+        <!-- FROZEN (vendor/inhouse-services-updater/FROZEN_INSTALLER.md): the update
+             authority is served by the updater's own UpdateFileProvider class, never
+             androidx.core.content.FileProvider, with cache-path "updates/". -->
+        <provider android:name="com.inhouse.services.updater.UpdateFileProvider" android:authorities="${applicationId}.update-provider" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/inhouse_update_paths" />
+        </provider>
+
+        <service android:name=".TimerService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="A study stopwatch the user starts, shown live with the screen off" />
+        </service>
+
+        <!-- Buttons of the notification and the widget. -->
+        <receiver android:name=".ActionReceiver" android:exported="false" />
+
+        <receiver android:name=".SystemReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".TimerWidget" android:exported="true" android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/timer_widget_info" />
+        </receiver>
+    </application>
+</manifest>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The page's background (bg in assets/web/index.html). -->
+    <color name="app_background">#141416</color>
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="white_soft">#B3FFFFFF</color>
+    <color name="white_mute">#8CFFFFFF</color>
+</resources>

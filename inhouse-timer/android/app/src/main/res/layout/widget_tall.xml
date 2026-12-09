@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2×2 and larger: logo and state, the big time, today's totals and the switch. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/widget_shape" android:tint="#1E1E22" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/w_glow" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:padding="14dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="4dp">
+            <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_stat"
+                android:importantForAccessibility="no"/>
+            <TextView android:id="@+id/w_state" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="7dp" android:textColor="@color/white_soft"
+                android:textSize="12.5sp" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center_vertical" android:paddingStart="4dp">
+            <Chronometer android:id="@+id/w_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textColor="#FFFFFF" android:textSize="40sp" android:fontFamily="sans-serif-medium"
+                android:fontFeatureSettings="tnum" android:letterSpacing="-0.03" android:includeFontPadding="false"
+                android:singleLine="true"/>
+            <TextView android:id="@+id/w_cap" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:textColor="@color/white_soft" android:textSize="13sp"
+                android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end"/>
+            <TextView android:id="@+id/w_tot" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" android:textColor="@color/white_mute" android:textSize="12sp"
+                android:fontFeatureSettings="tnum" android:singleLine="true" android:ellipsize="end"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/w_out" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1"
+                android:background="@drawable/w_btn" android:gravity="center" android:orientation="horizontal"
+                android:paddingStart="12dp" android:paddingEnd="12dp" android:contentDescription="@string/btn_out">
+                <ImageView android:id="@+id/w_out_icon" android:layout_width="20dp" android:layout_height="20dp"
+                    android:src="@drawable/ic_out" android:importantForAccessibility="no"/>
+                <TextView android:id="@+id/w_out_text" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp" android:text="@string/btn_out" android:textColor="#FFFFFF" android:textSize="13sp"
+                    android:fontFamily="sans-serif-medium" android:singleLine="true" android:visibility="gone"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/w_pause" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginStart="6dp"
+                android:background="@drawable/w_btn" android:gravity="center" android:orientation="horizontal"
+                android:paddingStart="12dp" android:paddingEnd="12dp" android:contentDescription="@string/btn_pause">
+                <ImageView android:id="@+id/w_pause_icon" android:layout_width="20dp" android:layout_height="20dp"
+                    android:src="@drawable/ic_pause" android:importantForAccessibility="no"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/w_study" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:layout_marginStart="6dp"
+                android:background="@drawable/w_btn" android:gravity="center" android:orientation="horizontal"
+                android:paddingStart="12dp" android:paddingEnd="12dp" android:contentDescription="@string/btn_study">
+                <ImageView android:id="@+id/w_study_icon" android:layout_width="20dp" android:layout_height="20dp"
+                    android:src="@drawable/ic_study" android:importantForAccessibility="no"/>
+                <TextView android:id="@+id/w_study_text" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp" android:text="@string/btn_study" android:textColor="#FFFFFF" android:textSize="13sp"
+                    android:fontFamily="sans-serif-medium" android:singleLine="true" android:visibility="gone"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
