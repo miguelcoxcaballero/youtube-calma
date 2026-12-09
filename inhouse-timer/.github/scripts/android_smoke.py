@@ -13,6 +13,7 @@ Usage: android_smoke.py APK [--catalog-optional]
                       (repository not public yet) is reported, not fatal.
 """
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -52,7 +53,8 @@ def ocr(name, *extra):
     """OCR of the screenshot and of its negative (white text on the notification)."""
     png = OUT / f'{name}.png'
     neg = OUT / f'{name}-neg.png'
-    subprocess.run(['convert', str(png), '-colorspace', 'Gray', '-negate', str(neg)], check=False)
+    if shutil.which('convert'):
+        subprocess.run(['convert', str(png), '-colorspace', 'Gray', '-negate', str(neg)], check=False)
     out = ''
     for image in (png, neg):
         if image.exists():
