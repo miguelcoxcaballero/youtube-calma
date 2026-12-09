@@ -54,7 +54,7 @@ def ocr(name, *extra):
     png = OUT / f'{name}.png'
     neg = OUT / f'{name}-neg.png'
     if shutil.which('convert'):
-        subprocess.run(['convert', str(png), '-colorspace', 'Gray', '-negate', str(neg)], check=False)
+        subprocess.run(['convert', str(png), '-alpha', 'off', '-colorspace', 'Gray', '-negate', str(neg)], check=False)
     out = ''
     for image in (png, neg):
         if image.exists():
