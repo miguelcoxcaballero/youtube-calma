@@ -91,6 +91,19 @@ def tap(dump, label):
     raise SystemExit(f'{label!r} is not on screen')
 
 
+def tap_text_on_screen(name, word):
+    """Tap a word found by OCR in the screenshot (the notification shade is not
+    always in the UI dump)."""
+    out = subprocess.run(['tesseract', str(OUT / f'{name}.png'), '-', 'tsv'], capture_output=True, text=True).stdout
+    for row in out.splitlines()[1:]:
+        cols = row.split('\t')
+        if len(cols) == 12 and cols[11].strip() == word:
+            x, y, w, h = map(int, cols[6:10])
+            adb('shell', 'input', 'tap', str(x + w // 2), str(y + h // 2))
+            return
+    raise SystemExit(f'{word!r} is not on screen ({name})')
+
+
 def alive():
     return adb('shell', 'pidof', PACKAGE, check=False).stdout.strip() != ''
 
@@ -159,7 +172,8 @@ def main(apk, catalog_optional):
     (OUT / 'dumpsys-notification.txt').write_text('\n'.join(ongoing_notification()), encoding='utf-8')
     if 'Pausa' not in text:
         raise SystemExit('The notification has no Pause button')
-    tap(OUT / '3-notification.xml', 'Pausa')
+    if not tap_if_present(OUT / '3-notification.xml', 'Pausa'):
+        tap_text_on_screen('3-notification', 'Pausa')
     time.sleep(4)
     adb('shell', 'cmd', 'statusbar', 'collapse')
     running, _ = service_running()
