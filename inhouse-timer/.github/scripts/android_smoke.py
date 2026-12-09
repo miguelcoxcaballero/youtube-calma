@@ -65,7 +65,12 @@ def capture(name):
             (OUT / f'{name}.txt').write_text(text, encoding='utf-8')
             return text
         time.sleep(3)
-    return ''
+    # A live chronometer can keep the notification shade from ever being idle,
+    # so uiautomator gives up there: fall back to OCR of the screenshot alone.
+    ocr = subprocess.run(['tesseract', str(OUT / f'{name}.png'), '-'], capture_output=True, text=True)
+    text = ' '.join(ocr.stdout.split())
+    (OUT / f'{name}.txt').write_text(text, encoding='utf-8')
+    return text
 
 
 def wait_for(name, pattern, seconds=90):
