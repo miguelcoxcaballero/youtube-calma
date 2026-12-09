@@ -80,8 +80,11 @@ def wait_for(name, pattern, seconds=90):
 
 
 def tap(dump, label):
-    for node in ElementTree.parse(dump).getroot().iter('node'):
-        if label in (node.get('text', ''), node.get('content-desc', '')):
+    # Prefer what can be tapped: "Estudio" is also the label of today's totals.
+    nodes = [n for n in ElementTree.parse(dump).getroot().iter('node')
+             if label in (n.get('text', ''), n.get('content-desc', ''))]
+    nodes.sort(key=lambda n: n.get('clickable') != 'true')
+    for node in nodes[:1]:
             x1, y1, x2, y2 = map(int, re.findall(r'\d+', node.get('bounds', '')))
             adb('shell', 'input', 'tap', str((x1 + x2) // 2), str((y1 + y2) // 2))
             return
